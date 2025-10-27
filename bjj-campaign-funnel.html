@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rolling into Gratitude - Marketing Funnel</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            padding: 20px;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .funnel-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .funnel-stage {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            position: relative;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .funnel-stage:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(0,0,0,0.4);
+        }
+
+        .stage-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #e9ecef;
+        }
+
+        .stage-title-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .stage-number {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .stage-title {
+            font-size: 1.8em;
+            color: #1a1a2e;
+        }
+
+        .stage-metrics {
+            display: flex;
+            gap: 20px;
+        }
+
+        .metric {
+            text-align: center;
+        }
+
+        .metric-value {
+            font-size: 2em;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .metric-label {
+            font-size: 0.85em;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .stage-description {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            border-left: 4px solid #667eea;
+        }
+
+        .stage-description p {
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .stage-description strong {
+            color: #1a1a2e;
+        }
+
+        .touchpoints-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .touchpoint-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            border-left: 4px solid #764ba2;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .touchpoint-card:hover {
+            background: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transform: translateX(5px);
+        }
+
+        .touchpoint-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .touchpoint-title {
+            font-weight: bold;
+            color: #1a1a2e;
+            font-size: 1.1em;
+        }
+
+        .touchpoint-type {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.8em;
+        }
+
+        .touchpoint-description {
+            color: #666;
+            font-size: 0.95em;
+            line-height: 1.5;
+        }
+
+        .kpis {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .kpi-box {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            border: 2px solid #e9ecef;
+            text-align: center;
+        }
+
+        .kpi-box:hover {
+            border-color: #667eea;
+        }
+
+        .kpi-title {
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 8px;
+        }
+
+        .kpi-value {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #764ba2;
+        }
+
+        .arrow-down {
+            text-align: center;
+            color: white;
+            font-size: 2.5em;
+            margin: 20px 0;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-10px);
+            }
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+
+        .conversion-rate {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 50px;
+            display: inline-block;
+            font-weight: bold;
+            font-size: 1.1em;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+            margin-top: 15px;
+        }
+
+        .tactics-section {
+            margin-top: 25px;
+        }
+
+        .tactics-title {
+            font-size: 1.3em;
+            color: #1a1a2e;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .tactics-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .tactic-item {
+            background: linear-gradient(135deg, #fff5e6 0%, #ffe6cc 100%);
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #ff9800;
+            display: flex;
+            align-items: start;
+            gap: 10px;
+        }
+
+        .tactic-icon {
+            font-size: 1.5em;
+            flex-shrink: 0;
+        }
+
+        .tactic-text {
+            color: #333;
+            font-size: 0.95em;
+        }
+
+        .track-selector {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .track-button {
+            padding: 15px 40px;
+            border-radius: 50px;
+            border: 3px solid white;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .track-button:hover {
+            background: white;
+            color: #1a1a2e;
+            transform: scale(1.05);
+        }
+
+        .track-button.active {
+            background: white;
+            color: #1a1a2e;
+            box-shadow: 0 5px 20px rgba(255,255,255,0.3);
+        }
+
+        .track-content {
+            display: none;
+        }
+
+        .track-content.active {
+            display: block;
+        }
+
+        .success-metrics {
+            background: linear-gradient(135deg, #00d2ff 0%, #3a7bd5 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        .success-metrics h2 {
+            margin-bottom: 20px;
+            font-size: 2em;
+        }
+
+        .success-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .success-item {
+            background: rgba(255,255,255,0.2);
+            padding: 20px;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        .success-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .success-label {
+            font-size: 1em;
+            opacity: 0.9;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .stage-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .stage-metrics {
+                width: 100%;
+                justify-content: space-around;
+            }
+
+            .touchpoints-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .track-selector {
+                flex-direction: column;
+            }
+
+            .track-button {
+                width: 100%;
+            }
+        }
+
+        .timeline-indicator {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .split-funnel {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .split-track {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+
+        .split-track.track-a {
+            border-top: 5px solid #667eea;
+        }
+
+        .split-track.track-b {
+            border-top: 5px solid #764ba2;
+        }
+
+        .split-track h3 {
+            color: #1a1a2e;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        @media (max-width: 968px) {
+            .split-funnel {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .note-box {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border-left: 4px solid #4caf50;
+        }
+
+        .note-box strong {
+            color: #2e7d32;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🥋 Rolling into Gratitude</h1>
+        <div class="subtitle">Complete Marketing Funnel & Conversion Strategy</div>
+    </div>
+
+    <div class="funnel-container">
+        
+        <!-- AWARENESS STAGE -->
+        <div class="funnel-stage">
+            <div class="stage-header">
+                <div class="stage-title-section">
+                    <div class="stage-number">1</div>
+                    <div>
+                        <div class="stage-title">🎯 Awareness Stage</div>
+                        <div class="timeline-indicator">Days 1-3 | Campaign Launch</div>
+                    </div>
+                </div>
+                <div class="stage-metrics">
+                    <div class="metric">
+                        <div class="metric-value">100%</div>
+                        <div class="metric-label">List Reach</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-value">35-45%</div>
+                        <div class="metric-label">Open Rate Goal</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stage-description">
+                <p><strong>Objective:</strong> Generate maximum awareness of the Rolling into Gratitude campaign and create initial engagement across both audience segments.</p>
+                <p><strong>Psychology:</strong> Leverage curiosity, community belonging, and the opportunity to give back during the gratitude season.</p>
+            </div>
+
+            <div class="split-funnel">
+                <div class="split-track track-a">
+                    <h3>Track A: Current Members</h3>
+                    <div class="touchpoints-grid">
+                        <div class="touchpoint-card">
+                            <div class="touchpoint-header">
+                                <div class="touchpoint-title">Launch Email</div>
+                                <div class="touchpoint-type">EMAIL</div>
+                            </div>
+                            <div class="touchpoint-description">
+                                "Share the mats, spread gratitude" - Introduce campaign, explain referral benefits, emphasize charity impact
+                            </div>
+                        </div>
+                        <div class="touchpoint-card">
+                            <div class="touchpoint-header">
+                                <div class="touchpoint-title">SMS Blast</div>
+                                <div class="touchpoint-type">SMS</div>
+                            </div>
+                            <div class="touchpoint-description">
+                                Quick reminder with CTA to reply with friend's name. Short, action-oriented, personal from professor
+                            </div>
+                        </div>
+                        <div class="touchpoint-card">
+                            <div class="touchpoint-header">
+                                <div class="touchpoint-title">In-Class Announcement</div>
+                                <div class="touchpoint-type">LIVE</div>
+                            </div>
+                            <div class="touchpoint-description">
+                                Professor announces campaign at end of every class, hands out physical referral cards with QR codes
+                            </div>
+                        </div>
+                        <div class="touchpoint-card">
+                            <div class="touchpoint-header">
+                                <div class="touchpoint-title">Social Media Posts</div>
+                                <div class="touchpoint-type">SOCIAL</div>
+                            </div>
+                            <div class="touchpoint-description">
+                                Instagram/Facebook posts showcasing campaign graphics, member testimonials, charity partnership
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="split-track track-b">
+                    <h3>Track B: Prospects/Former Members</h3>
+                    <div class="touchpoints-grid">
+                        <div class="touchpoint-card">
+                            <div class="touchpoint-header">
+                                <div class="touchpoint-title">Launch Email</div>
+                                <div class="touchpoint-type">EMAIL</div>
+                            </div>
+                            <div class="touchpoint-description">
+                                "The mats miss you" - Personal invite, 14-day free trial, remove barriers, create urgency before holidays
+                            </div>
+                        </div>
+                        <div class="touchpoint-card">
+                            <div class="touchpoint-header">
+                                <div class="touchpoint-title">SMS Outreach</div>
+                                <div class="touchpoint-type">SMS</div>
+                            </div>
+                            <div class="touchpoint-description">
+                                Direct text from professor offering free trial, asking for simple YES reply to claim spot
+                            </div>
+                        </div>
+                        <div class="touchpoint-card">
+                            <div class="touchpoint-header">
+                                <div class="touchpoint-title">Retargeting Ads</div>
+                                <div class="touchpoint-type">PAID</div>
+                            </div>
+                            <div class="touchpoint-description">
+                                Facebook/Instagram ads targeting website visitors, past leads, lookalike audiences with campaign creative
+                            </div>
+                        </div>
+                        <div class="touchpoint-card">
+                            <div class="touchpoint-header">
+                                <div class="touchpoint-title">Landing Page</div>
+                                <div class="touchpoint-type">WEB</div>
+                            </div>
+                            <div class="touchpoint-description">
+                                Dedicated campaign landing page with video tour, testimonials, class schedule, easy trial signup form
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="kpis">
+                <div class="kpi-box">
+                    <div class="kpi-title">Email Deliverability</div>
+                    <div class="kpi-value">95%+</div>
+                </div>
+                <div class="kpi-box">
+                    <div class="kpi-title">Social Engagement</div>
+                    <div class="kpi-value">5-8%</div>
+                </div>
+                <div class="kpi-box">
+                    <div class="kpi-title">SMS Response Rate</div>
+                    <div class="kpi-value">15-20%</div>
+                </div>
+                <div class="kpi-box">
+                    <div class="kpi-title">Landing Page Traffic</div>
+                    <div class="kpi-value">500+</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="arrow-down">⬇️</div>
+
+        <!-- INTEREST STAGE -->
+        <div class="funnel-stage">
+            <div class="stage-header">
+                <div class="stage-title-section">
+                    <div class="stage-number">2</div>
+                    <div>
+                        <div class="stage-title">💡 Interest & Education Stage</div>
+                        <div class="timeline-indicator">Days 3-6 | Nurture & Value Building</div>
+                    </div>
+                </div>
+                <div class="stage-metrics">
+                    <div class="metric">
+                        <div class="metric-value">60-70%</div>
+                        <div class="metric-label">Engagement Rate</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-value">25-35%</div>
+                        <div class="metric-label">Click-Through</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stage-description">
+                <p><strong>Objective:</strong> Deepen engagement with interested parties, overcome objections, showcase social proof, and build desire through value demonstration.</p>
+                <p><strong>Psychology:</strong> Use social proof, fear of missing out, and community testimonials to validate the decision and remove hesitation.</p>
+            </div>
+
+            <div class="touchpoints-grid">
+                <div class="touchpoint-card">
+                    <div class="touchpoint-header">
+                        <div class="touchpoint-title">Social Proof Email (Track A)</div>
+                        <div class="touchpoint-type">EMAIL</div>
+                    </div>
+                    <div class="touchpoint-description">
+                        Showcase other members who've already referred friends, include testimonials, show updated referral count and charity donation progress
+                    </div>
+                </div>
+
+                <div class="touchpoint-card">
+                    <div class="touchpoint-header">
+                        <div class="touchpoint-title">Objection Handling Email (Track B)</div>
+                        <div class="touchpoint-type">EMAIL</div>
+                    </div>
+                    <div class="touchpoint-description">
+                        Address common concerns: "not in shape," "too old," "no gear." Break down barriers with empathy and specific solutions
+                    </div>
+                </div>
+
+                <div class="touchpoint-card">
+                    <div class="touchpoint-header">
+                        <div class="touchpoint-title">Success Story Video</div>
+                        <div class="touchpoint-type">VIDEO</div>
+                    </div>
+                    <div class="touchpoint-description">
+                        60-90 second video featuring member testimonial about bringing a friend or returning to training after a break
+                    </div>
+                </div>
+
+                <div class="touchpoint-card">
+                    <div class="touchpoint-header">
+                        <div class="touchpoint-title">Voicemail Drop</div>
+                        <div class="touchpoint-type">VOICEMAIL</div>
+                    </div>
+                    <div class="touchpoint-description">
+                        Personal message from professor for non-responders. Warm, authentic invitation emphasizing no-pressure trial
+                    </div>
+                </div>
+
+                <div class="touchpoint-card">
+                    <div class="touchpoint-header">
+                        <div class="touchpoint-title">Testimonial Email (Track B)</div>
+                        <div class="touchpoint-type">EMAIL</div>
+                    </div>
+                    <div class="touchpoint-description">
+                        Real stories from trial students who joined recently. Focus on transformation, community, accessibility
+                    </div>
+                </div>
+
+                <div class="touchpoint-card">
+                    <div class="touchpoint-header">
+                        <div class="touchpoint-title">FAQ Content</div>
+                        <div class="touchpoint-type">WEB</div>
+                    </div>
+                    <div class="touchpoint-description">
+                        Detailed FAQ page addressing: what to expect, class structure, gear requirements, pricing post-trial, cancellation
+                    </div>
+                </div>
+            </div>
+
+            <div class="tactics-section">
+                <div class="tactics-title">🎯 Engagement Tactics</div>
+                <div class="tactics-list">
+                    <div class="tactic-item">
+                        <div class="tactic-icon">🎥</div>
+                        <div class="tactic-text">Post daily "Day in the Life" Instagram stories showing welcoming atmosphere</div>
+                    </div>
+                    <div class="tactic-item">
+                        <div class="tactic-icon">📊</div>
+                        <div class="tactic-text">Update referral leaderboard in member Facebook group to gamify participation</div>
+                    </div>
+                    <div class="tactic-item">
+                        <div class="tactic-icon">💬</div>
+                        <div class="tactic-text">Personal follow-up texts to engaged leads who haven't booked trial yet</div>
+                    </div>
+                    <div class="tactic-item">
+                        <div class="tactic-icon">🎁</div>
+                        <div class="tactic-text">Showcase gi patches/rashguards on social to visualize the reward</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="kpis">
+                <div class="kpi-box">
+                    <div class="kpi-title">Video View Rate</div>
+                    <div class="kpi-value">40%+</div>
+                </div>
+                <div class="kpi-box">
+                    <div class="kpi-title">Email Engagement</div>
+                    <div class="kpi-value">30-40%</div>
+                </div>
+                <div class="kpi-box">
+                    <div class="kpi-title">Voicemail Listen Rate</div>
+                    <div class="kpi-value">60-70%</div>
+                </div>
+                <div class="kpi-box">
+                    <div class="kpi-title">FAQ Page Views</div>
+                    <div class="kpi-value">150+</div>
+                </div>
+            </div>
+
+            <div class="conversion-rate">Target Conversion to Next Stage: 40-50%</div>
+        </div>
+
+        <div class="arrow-down">⬇️</div>
+
+        <!-- CONSIDERATION STAGE -->
+        <div class="funnel-stage">
+            <div class="stage-header">
+                <div class="stage-title-section">
+                    <div class="stage-number">3</div>
+                    <div>
+                        <div class="stage-title">🤔 Consideration & Decision Stage</div>
+                        <div class="timeline-indicator">Days 6-10 | Conversion Focus</div>
+                    </div>
+                </div>
+                <div class="stage-metrics">
+                    <div class="metric">
+                        <div class="metric-value">40-50%</div>
+                        <div class="metric-label">Decision Rate</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-value">20-30%</div>
+                        <div class="metric-label">Book Trial</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stage-description">
+                <p><strong>Objective:</strong> Convert warm leads into action-takers who either refer a friend (Track A) or book their trial class (Track B).</p>
+                <p><strong>Psychology:</strong> Create urgency through scarcity, showcase community impact, make next step completely frictionless.</p>
+            </div>
+
+            <div class="touchpoints-grid">
+                <div class="touchpoint-card">
+                    <div class="touchpoint-header">
+                        <div class="touchpoint-title">Value Reinforcement Email</div>
+                        <div class="touchpoint-type">EMAIL</div>
+                    </div>
+                    <div class="touchpoint-description">
+                        "The real reason we train" - Deep dive into emotional benefits, community, transformation. Connect to bigger purpose
+                    </div>
+                </div>
+
+                <div class="touchpoint-card">
+                    <div class="touchpoint-header">
+                        <div class="touchpoint-title">Urgency SMS (Day 7)</div>
+                        <div class="touchpoint-type">SMS</div>
+                    </div>
+                    <div class="touchpoint-description">
+                        "8 days left" reminder. Create FOMO while maintaining authentic tone. Include specific class times
+                    </div>
+                </div>
+
+                <div class="touchpoint-card">
+                    <div class="touchpoint-header">
+                        <div class="touchpoint-title">Personal Outreach Call</div>
+                        <div class="touchpoint-type">PHONE</div>
+                    </div>
+                    <div class="touchpoint-description">
+                        Professor or staff calls highly engaged prospects who haven't booked. Conversational, helpful, removes final barriers
+                    </div>
+                </div>
+
+                <div class="touchpoint-card">
+                    <div class="touchpoint-header">
+                        <div class="touchpoint-title">Scarcity Email (Day 9)</div>
+                        <div class="touchpoint-type">EMAIL</div>
+                    </div>
+                    <div class="touchpoint-description">
+                        "6 days left" with holiday context. Emphasize window closing before Thanksgiving chaos. Show current results
+                    </div>
+                </div>
+
+                <div class="touchpoint-card">
+                    <div class="touchpoint-header">
+                        <div class="touchpoint-title">Referral Cards (Track A)</div>
+                        <div class="touchpoint-type">PHYSICAL</div>
+                    </div>
+                    <div class="touchpoint-description">
+                        Hand out physical referral cards members can give to friends. Include QR code, trial details, expiration date
+                    </div>
+                </div>
+
+                <div class="touchpoint-card">
+                    <div class="touchpoint-header">
+                        <div class="touchpoint-title">Book Trial Button</div>
+                        <div class="touchpoint-type">CTA</div>
+                    </div>
+                    <div class="touchpoint-description">
+                        Prominent booking button in all emails. One-click scheduling integration with class calendar and auto-confirmation
+                    </div>
+                </div>
+            </div>
+
+            <div class="tactics-section">
+                <div class="tactics-title">🚀 Conversion Accelerators</div>
+                <div class="tactics-list">
+                    <div class="tactic-item">
+                        <div class="tactic-icon">⏰</div>
+                        <div class="tactic-text">Show live countdown timer on landing page: "Campaign ends in X days"</div>
+                    </div>
+                    <div class="tactic-item">
+                        <div class="tactic-icon">📍</div>
+                        <div class="tactic-text">Offer "bring a friend night" specific class where multiple guests attend together</div>
+                    </div>
+                    <div class="tactic-item">
+                        <div class="tactic-icon">💪</div>
+                        <div class="tactic-text">Member challenge: first to refer 3 friends gets bonus prize (extra gi patch, private lesson)</div>
+                    </div>
+                    <div class="tactic-item">
+                        <div class="tactic-icon">✉️</div>
+                        <div class="tactic-text">Cart abandonment style email for those who started booking but didn't complete</div>
+                    </div>
+                    <div class="tactic-item">
+                        <div class="tactic-icon">🎯</div>
+                        <div class="tactic-text">Retarget landing page visitors with specific ads addressing their likely objections</div>
+                    </div>
+                    <div class="tactic-item">
+                        <div class="tactic-icon">🏆</div>
+                        <div class="tactic-text">Post real-time updates: "32 friends brought to mats so far! Join them!"</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="kpis">
+                <div class="kpi-box">
+                    <div class="kpi-title">Trial Bookings (B)</div>
+                    <div class="kpi-value">50-75</div>
+                </div>
+                <div class="kpi-box">
+                    <div class="kpi-title">Referrals (A)</div>
+                    <div class="kpi-value">40-60</div>
+                </div>
+                <div class="kpi-box">
+                    <div class="kpi-title">Phone Connect Rate</div>
+                    <div class="kpi-value">35-45%</div>
+                </div>
+                <div class="kpi-box">
+                    <div class="kpi-title">Booking Completion</div>
+                    <div class="kpi-value">70%+</div>
+                </div>
+            </div>
+
+            <div class="conversion-rate">Target Trial/Referral Conversion: 25-35% of engaged leads</div>
+        </div>
+
+        <div class="arrow-down">⬇️</div>
+
+        <!-- ACTION STAGE -->
+        <div class="funnel-stage">
+            <div class="stage-header">
+                <div class="stage-title-section">
+                    <div class="stage-number">4</div>
+                    <div>
+                        <div class="stage-title">⚡ Action & Final Push Stage</div>
+                        <div class="timeline-indicator">Days 10-15 | Urgency Maximum</div>
+                    </div>
+                </div>
+                <div class="stage-metrics">
+                    <div class="metric">
+                        <div class="metric-value">80%+</div>
+                        <div class="metric-label">Show Rate</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-value">30-40%</div>
+                        <div class="metric-label">Last Minute Conv.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stage-description">
+                <p><strong>Objective:</strong> Final push to convert fence-sitters and ensure all booked trials actually show up to their first class.</p>
+                <p><strong>Psychology:</strong> Maximum urgency, fear of regret, make it impossibly easy to participate. Remove every remaining barrier.</p>
+            </div>
+
+            <div class="touchpoints-grid">
+                <div class="touchpoint-card">
+                    <div class="touchpoint-header">
+                        <div class="touchpoint-title">Final Urgency Email (Day 10)</div>
+                        <div class="touchpoint-type">EMAIL</div>
+                    </div>
+                    <div class="touchpoint-description">
+                        "5 days left" - Direct, urgent tone. Emphasize opportunity closing permanently. Multiple class time options
+                    </div>
+                </div>
+
+                <div class="touchpoint-card">
+                    <div class="touchpoint-header">
+                        <div class="touchpoint-title">Last Call SMS (Day 13)</div>
+                        <div class="touchpoint-type">SMS</div>
+                    </div>
+                    <div class="touchpoint-description">
+                        "LAST 48 HOURS" - All caps urgency appropriate here. Tomorrow has classes all day, just show up
+                    </div>
+                </div>
+
+                <div class="touchpoint-card">
+                    <div class="touchpoint-header">
+                        <div class="touchpoint-title">Countdown Email (Day 14)</div>
+                        <div class="touchpoint-type">EMAIL</div>
+                    </div>
+                    <div class="touchpoint-description">
+                        "Tomorrow it's too late" - Final email before close. Campaign results, open mat invite, all class times listed
+                    </div>
+                </div>
+
+                <div class="touchpoint-card">
+                    <div class="touchpoint-header">
+                        <div class="touchpoint-title">Confirmation Texts</div>
+                        <div class="touchpoint-type">SMS</div>
+                    </div>
+                    <div class="touchpoint-description">
+                        24-hour reminder to booked trials: "See you tomorrow at 6pm! Here's what to bring/expect. Reply if questions"
+                    </div>
+                </div>
+
+                <div class="touchpoint-card">
+                    <div class="touchpoint-header">
+                        <div class="touchpoint-title">Day-Of Special (Day 15)</div>
+                        <div class="touchpoint-type">EMAIL + SMS</div>
+                    </div>
+                    <div class="touchpoint-description">
+                        Final day push: "Today only - Open house format. Drop in anytime." Make it ridiculously accessible
+                    </div>
+                </div>
+
+                <div class="touchpoint-card">
+                    <div class="touchpoint-header">
+                        <div class="touchpoint-title">Walk-in Welcome</div>
+                        <div class="touchpoint-type">LIVE</div>
+                    </div>
+                    <div class="touchpoint-description">
+                        Designated staff member greets all trial students. Personal welcome, gear loan, intro to other students, photo opportunity
+                    </div>
+                </div>
+            </div>
+
+            <div class="tactics-section">
+                <div class="tactics-title">🔥 Final Push Tactics</div>
+                <div class="tactics-list">
+                    <div class="tactic-item">
+                        <div class="tactic-icon">🎊</div>
+                        <div class="tactic-text">Host "Final Day Open House" with extended hours and multiple class options</div>
+                    </div>
+                    <div class="tactic-item">
+                        <div class="tactic-icon">📞</div>
+                        <div class="tactic-text">Personal calls to no-shows: "Hey, we missed you! Can we reschedule within your trial period?"</div>
+                    </div>
+                    <div class="tactic-item">
+                        <div class="tactic-icon">🎯</div>
+                        <div class="tactic-text">Professor shares personal "last chance" video message on social media</div>
+                    </div>
+                    <div class="tactic-item">
+                        <div class="tactic-icon">⚡</div>
+                        <div class="tactic-text">Email subject lines get more direct: "You're going to regret not doing this"</div>
+                    </div>
+                    <div class="tactic-item">
+                        <div class="tactic-icon">💝</div>
+                        <div class="tactic-text">Announce total charity donation amount to celebrate community impact</div>
+                    </div>
+                    <div class="tactic-item">
+                        <div class="tactic-icon">📸</div>
+                        <div class="tactic-text">Capture photos of all trial students to use in post-campaign success stories</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="note-box">
+                <strong>🎯 Show-Rate Optimization:</strong> Confirmed trials mean nothing if they don't attend. Send reminder texts 24 hours before, 2 hours before. Make it crystal clear what to expect, what to bring, where to park. Remove uncertainty.
+            </div>
+
+            <div class="kpis">
+                <div class="kpi-box">
+                    <div class="kpi-title">Last-Minute Bookings</div>
+                    <div class="kpi-value">15-25</div>
+                </div>
+                <div class="kpi-box">
+                    <div class="kpi-title">Show Rate</div>
+                    <div class="kpi-value">80-85%</div>
+                </div>
+                <div class="kpi-box">
+                    <div class="kpi-title">Same-Day Walk-ins</div>
+                    <div class="kpi-value">5-10</div>
+                </div>
+                <div class="kpi-box">
+                    <div class="kpi-title">Referral Completion</div>
+                    <div class="kpi-value">90%+</div>
+                </div>
+            </div>
+
+            <div class="conversion-rate">Target First Class Attendance: 80-85% of bookings</div>
+        </div>
+
+        <div class="arrow-down">⬇️</div>
+
+        <!-- RETENTION STAGE -->
+        <div class="funnel-stage">
+            <div class="stage-header">
+                <div class="stage-title-section">
+                    <div class="stage-number">5</div>
+                    <div>
+                        <div class="stage-title">🤝 Retention & Conversion Stage</div>
+                        <div class="timeline-indicator">Days 1-30 Post-Trial | Long Game</div>
+                    </div>
+                </div>
+                <div class="stage-metrics">
+                    <div class="metric">
+                        <div class="metric-value">35-45%</div>
+                        <div class="metric-label">Trial → Member</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-value">60-70%</div>
+                        <div class="metric-label">Multi-Class Rate</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stage-description">
+                <p><strong>Objective:</strong> Convert trial students into paying members and ensure referred friends become active, retained students.</p>
+                <p><strong>Psychology:</strong> Build habit formation, create social bonds, demonstrate progress, make them feel like they belong before the trial ends.</p>
+            </div>
+
+            <div class="touchpoints-grid">
+                <div class="touchpoint-card">
+                    <div class="touchpoint-header">
+                        <div class="touchpoint-title">Welcome Email Sequence</div>
+                        <div class="touchpoint-type">EMAIL</div>
+                    </div>
+                    <div class="touchpoint-description">
+                        5-email series over 14 days: Welcome, what to expect, technique tips, progress tracking, membership options
+                    </div>
+                </div>
+
+                <div class="touchpoint-card">
+                    <div class="touchpoint-header">
+                        <div class="touchpoint-title">Personal Check-In</div>
+                        <div class="touchpoint-type">PHONE/TEXT</div>
+                    </div>
+                    <div class="touchpoint-description">
+                        Professor or coach texts after 2nd and 5th class: "How's it going? Any questions? Noticed improvement in X"
+                    </div>
+                </div>
+
+                <div class="touchpoint-card">
+                    <div class="touchpoint-header">
+                        <div class="touchpoint-title">Training Partner Match</div>
+                        <div class="touchpoint-type">LIVE</div>
+                    </div>
+                    <div class="touchpoint-description">
+                        Intentionally pair trial students with welcoming, experienced members who become their "training buddy"
+                    </div>
+                </div>
+
+                <div class="touchpoint-card">
+                    <div class="touchpoint-header">
+                        <div class="touchpoint-title">Progress Photo</div>
+                        <div class="touchpoint-type">PHYSICAL</div>
+                    </div>
+                    <div class="touchpoint-description">
+                        Take "before" photo in gi on day 1, "progress" photo on day 14. Visual proof of belonging and journey start
+                    </div>
+                </div>
+
+                <div class="touchpoint-card">
+                    <div class="touchpoint-header">
+                        <div class="touchpoint-title">Membership Conversation</div>
+                        <div class="touchpoint-type">LIVE</div>
+                    </div>
+                    <div class="touchpoint-description">
+                        Around day 10-12, casual conversation about membership. Focus on goals, not sales pitch. Options, not pressure
+                    </div>
+                </div>
+
+                <div class="touchpoint-card">
+                    <div class="touchpoint-header">
+                        <div class="touchpoint-title">Closing Offer Email</div>
+                        <div class="touchpoint-type">EMAIL</div>
+                    </div>
+                    <div class="touchpoint-description">
+                        Day 13 of trial: Special enrollment incentive for campaign participants (waived registration, first month discount)
+                    </div>
+                </div>
+
+                <div class="touchpoint-card">
+                    <div class="touchpoint-header">
+                        <div class="touchpoint-title">Gi Patch/Rashguard Delivery</div>
+                        <div class="touchpoint-type">PHYSICAL</div>
+                    </div>
+                    <div class="touchpoint-description">
+                        Present reward items ceremonially during class. Create moment of recognition and belonging
+                    </div>
+                </div>
+
+                <div class="touchpoint-card">
+                    <div class="touchpoint-header">
+                        <div class="touchpoint-title">Non-Converter Follow-Up</div>
+                        <div class="touchpoint-type">EMAIL</div>
+                    </div>
+                    <div class="touchpoint-description">
+                        For those who don't join: Thank you email, leave door open, monthly "come back" offers, add to newsletter
+                    </div>
+                </div>
+            </div>
+
+            <div class="tactics-section">
+                <div class="tactics-title">💎 Retention Accelerators</div>
+                <div class="tactics-list">
+                    <div class="tactic-item">
+                        <div class="tactic-icon">📚</div>
+                        <div class="tactic-text">Give trial students a "white belt roadmap" showing technique progression path</div>
+                    </div>
+                    <div class="tactic-item">
+                        <div class="tactic-icon">🎯</div>
+                        <div class="tactic-text">Invite trial students to special "new students only" Q&A session with professor</div>
+                    </div>
+                    <div class="tactic-item">
+                        <div class="tactic-icon">📱</div>
+                        <div class="tactic-text">Add trial students to private Facebook group where they see member camaraderie</div>
+                    </div>
+                    <div class="tactic-item">
+                        <div class="tactic-icon">🏅</div>
+                        <div class="tactic-text">Celebrate small wins publicly: "Check out Sarah's armbar from bottom!" in group</div>
+                    </div>
+                    <div class="tactic-item">
+                        <div class="tactic-icon">🤝</div>
+                        <div class="tactic-text">Host post-campaign "thank you" event: pizza night for all participants and referrals</div>
+                    </div>
+                    <div class="tactic-item">
+                        <div class="tactic-icon">💰</div>
+                        <div class="tactic-text">Campaign participants get founding member pricing if they enroll within 30 days</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="kpis">
+                <div class="kpi-box">
+                    <div class="kpi-title">Trial Completion Rate</div>
+                    <div class="kpi-value">65-75%</div>
+                </div>
+                <div class="kpi-box">
+                    <div class="kpi-title">Classes Attended</div>
+                    <div class="kpi-value">4-6 avg</div>
+                </div>
+                <div class="kpi-box">
+                    <div class="kpi-title">Conversion to Member</div>
+                    <div class="kpi-value">35-45%</div>
+                </div>
+                <div class="kpi-box">
+                    <div class="kpi-title">30-Day Retention</div>
+                    <div class="kpi-value">80%+</div>
+                </div>
+            </div>
+
+            <div class="conversion-rate">Target: 30-40 New Paying Members from Campaign</div>
+        </div>
+
+        <!-- SUCCESS METRICS -->
+        <div class="success-metrics">
+            <h2>🎯 Campaign Success Metrics</h2>
+            <p style="margin-bottom: 30px; font-size: 1.1em;">If you hit these numbers, Rolling into Gratitude is a massive win</p>
+            
+            <div class="success-grid">
+                <div class="success-item">
+                    <div class="success-number">100+</div>
+                    <div class="success-label">Total Referrals & Trials Combined</div>
+                </div>
+                <div class="success-item">
+                    <div class="success-number">30-40</div>
+                    <div class="success-label">New Paying Members</div>
+                </div>
+                <div class="success-item">
+                    <div class="success-number">$3K-5K</div>
+                    <div class="success-label">Monthly Recurring Revenue Added</div>
+                </div>
+                <div class="success-item">
+                    <div class="success-number">$1K+</div>
+                    <div class="success-label">Donated to Youth Program</div>
+                </div>
+                <div class="success-item">
+                    <div class="success-number">80%+</div>
+                    <div class="success-label">Member Participation Rate</div>
+                </div>
+                <div class="success-item">
+                    <div class="success-number">60-80</div>
+                    <div class="success-label">First Classes Attended</div>
+                </div>
+            </div>
+
+            <div style="margin-top: 40px; padding-top: 30px; border-top: 2px solid rgba(255,255,255,0.3);">
+                <h3 style="font-size: 1.5em; margin-bottom: 15px;">📊 ROI Calculation</h3>
+                <p style="font-size: 1.1em; line-height: 1.8;">
+                    <strong>Investment:</strong> Gi patches ($500) + Email platform ($100) + Ad spend ($300) + Staff time ($400) = ~$1,300<br>
+                    <strong>Return:</strong> 35 new members × $150/month × 6-month avg retention = $31,500<br>
+                    <strong>ROI:</strong> 2,323% 🚀
+                </p>
+            </div>
+        </div>
+
+        <!-- IMPLEMENTATION NOTES -->
+        <div class="funnel-stage">
+            <h2 style="color: #1a1a2e; margin-bottom: 20px;">📋 Critical Implementation Notes</h2>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px;">
+                <div>
+                    <h3 style="color: #667eea; margin-bottom: 15px;">✅ Must-Haves</h3>
+                    <ul style="list-style: none; padding-left: 0;">
+                        <li style="padding: 8px 0; border-bottom: 1px solid #e9ecef;">✓ Dedicated landing page with booking integration</li>
+                        <li style="padding: 8px 0; border-bottom: 1px solid #e9ecef;">✓ Email automation platform (Mailchimp, ActiveCampaign)</li>
+                        <li style="padding: 8px 0; border-bottom: 1px solid #e9ecef;">✓ SMS capability (Twilio, SimpleTexting)</li>
+                        <li style="padding: 8px 0; border-bottom: 1px solid #e9ecef;">✓ CRM to track referrals and trials</li>
+                        <li style="padding: 8px 0; border-bottom: 1px solid #e9ecef;">✓ Physical rewards ordered in advance</li>
+                        <li style="padding: 8px 0; border-bottom: 1px solid #e9ecef;">✓ Charity partnership confirmed in writing</li>
+                        <li style="padding: 8px 0; border-bottom: 1px solid #e9ecef;">✓ All staff briefed on campaign details</li>
+                        <li style="padding: 8px 0; border-bottom: 1px solid #e9ecef;">✓ Class schedule can accommodate influx</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 style="color: #764ba2; margin-bottom: 15px;">⚠️ Common Pitfalls</h3>
+                    <ul style="list-style: none; padding-left: 0;">
+                        <li style="padding: 8px 0; border-bottom: 1px solid #e9ecef;">✗ Not having enough loaner gis/rashguards</li>
+                        <li style="padding: 8px 0; border-bottom: 1px solid #e9ecef;">✗ Overwhelming trial students with too much info</li>
+                        <li style="padding: 8px 0; border-bottom: 1px solid #e9ecef;">✗ Failing to follow up with no-shows</li>
+                        <li style="padding: 8px 0; border-bottom: 1px solid #e9ecef;">✗ Not tracking which touchpoints drive conversions</li>
+                        <li style="padding: 8px 0; border-bottom: 1px solid #e9ecef;">✗ Pushy sales tactics that violate BJJ culture</li>
+                        <li style="padding: 8px 0; border-bottom: 1px solid #e9ecef;">✗ Forgetting to celebrate and thank participants</li>
+                        <li style="padding: 8px 0; border-bottom: 1px solid #e9ecef;">✗ Not having a post-trial nurture sequence ready</li>
+                        <li style="padding: 8px 0; border-bottom: 1px solid #e9ecef;">✗ Letting trial students get lost in the shuffle</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="note-box" style="margin-top: 30px;">
+                <strong>🥋 The BJJ Culture Factor:</strong> This funnel works ONLY if execution respects martial arts culture. No high-pressure sales. No aggressive follow-up. Authentic community building, genuine care for student development, and integrity in all communications. The funnel structure is aggressive; your delivery must be respectful. That's the difference between 45% conversion and 15% conversion.
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Add any interactive functionality here if needed
+        document.querySelectorAll('.touchpoint-card').forEach(card => {
+            card.addEventListener('click', function() {
+                this.style.transform = 'scale(1.02)';
+                setTimeout(() => {
+                    this.style.transform = 'translateX(5px)';
+                }, 200);
+            });
+        });
+    </script>
+</body>
+</html>
