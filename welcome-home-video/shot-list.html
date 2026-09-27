@@ -1,0 +1,278 @@
+<title>Welcome Home Shot List</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Lato:wght@400;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+  :root {
+    --bg: #faf8fd;
+    --surface: #ffffff;
+    --ink: #1c1030;
+    --ink-soft: #4a3f5e;
+    --muted: #756a88;
+    --rule: #e4ddf0;
+    --purple: #2b0073;
+    --heading: #2b0073;
+    --red: #ff3600;
+    --red-text: #c42a00;
+    --yellow: #ffc400;
+    --mast-bg: #2b0073;
+    --mast-ink: #ffffff;
+    --tag-must-bg: #ff3600;
+    --tag-must-ink: #ffffff;
+    --tag-should-bg: #2b0073;
+    --tag-should-ink: #ffffff;
+    --code-bg: #f1ecfa;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #130a24;
+      --surface: #1d1234;
+      --ink: #efeaf8;
+      --ink-soft: #c9bfdc;
+      --muted: #9a8fb0;
+      --rule: #33264f;
+      --heading: #c8b6ff;
+      --red-text: #ff7a52;
+      --mast-bg: #1d0450;
+      --tag-should-bg: #c8b6ff;
+      --tag-should-ink: #1c1030;
+      --code-bg: #26193f;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #130a24;
+    --surface: #1d1234;
+    --ink: #efeaf8;
+    --ink-soft: #c9bfdc;
+    --muted: #9a8fb0;
+    --rule: #33264f;
+    --heading: #c8b6ff;
+    --red-text: #ff7a52;
+    --mast-bg: #1d0450;
+    --tag-should-bg: #c8b6ff;
+    --tag-should-ink: #1c1030;
+    --code-bg: #26193f;
+  }
+
+  body { background: var(--bg); color: var(--ink); font: 17px/1.6 Lato, "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 780px; margin: 0 auto; padding-inline: 20px; }
+  h1, h2, h3 { font-family: Montserrat, "Arial Black", sans-serif; text-wrap: balance; margin: 0; }
+  .mono { font-family: "JetBrains Mono", ui-monospace, Menlo, monospace; }
+
+  .mast { background: var(--mast-bg); color: var(--mast-ink); border-bottom: 6px solid var(--red); padding-block: 44px 36px; }
+  .eyebrow { font: 500 12px/1 "JetBrains Mono", ui-monospace, monospace; letter-spacing: .16em; text-transform: uppercase; color: var(--yellow); margin-bottom: 14px; }
+  .mast h1 { font-weight: 800; font-size: clamp(32px, 6vw, 50px); line-height: 1.05; letter-spacing: -.01em; }
+  .mast h1 span { color: var(--yellow); }
+  .mast p { max-width: 60ch; color: rgba(255,255,255,.86); margin: 16px 0 0; font-size: 18px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 24px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.2); font: 500 12px/1.4 "JetBrains Mono", ui-monospace, monospace; letter-spacing: .06em; text-transform: uppercase; color: rgba(255,255,255,.7); }
+  .meta b { color: #fff; font-weight: 500; }
+
+  main { display: flex; flex-direction: column; gap: 52px; padding-block: 44px 64px; }
+  section { display: flex; flex-direction: column; gap: 16px; }
+  .label { font: 500 12px/1 "JetBrains Mono", ui-monospace, monospace; letter-spacing: .16em; text-transform: uppercase; color: var(--red-text); }
+  h2 { font-weight: 800; font-size: clamp(24px, 4vw, 32px); line-height: 1.15; color: var(--heading); }
+  p { margin: 0; max-width: 65ch; }
+  .soft { color: var(--ink-soft); }
+
+  .setup { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 22px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 18px 28px; }
+  .setup div { display: flex; flex-direction: column; gap: 4px; }
+  .setup dt { font: 500 11px/1.3 "JetBrains Mono", ui-monospace, monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .setup dd { margin: 0; font-weight: 700; }
+  .setup dd small { display: block; font-weight: 400; color: var(--ink-soft); font-size: 15px; }
+
+  .rules { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 32px; }
+  @media (max-width: 620px) { .rules { grid-template-columns: 1fr; } }
+  .rule { display: flex; gap: 12px; font-size: 16px; color: var(--ink-soft); }
+  .rule b { color: var(--ink); }
+  .mark { font: 700 15px/1.6 "JetBrains Mono", ui-monospace, monospace; flex-shrink: 0; width: 16px; }
+  .mark.yes { color: var(--heading); }
+  .mark.no { color: var(--red-text); }
+
+  .quote { border-block: 3px solid var(--red); padding: 22px 4px; font: 700 21px/1.45 Montserrat, "Arial Black", sans-serif; color: var(--heading); max-width: none; }
+
+  .cat { display: flex; flex-direction: column; gap: 10px; padding-top: 26px; border-top: 1px solid var(--rule); }
+  .cat:first-of-type { border-top: 0; padding-top: 0; }
+  .cat-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .cat-head h3 { font-weight: 800; font-size: 22px; color: var(--heading); }
+  .num { font: 500 13px/1 "JetBrains Mono", ui-monospace, monospace; color: var(--red-text); }
+  .tag { font: 500 10px/1 "JetBrains Mono", ui-monospace, monospace; letter-spacing: .14em; text-transform: uppercase; padding: 5px 8px; border-radius: 3px; }
+  .tag.must { background: var(--tag-must-bg); color: var(--tag-must-ink); }
+  .tag.should { background: var(--tag-should-bg); color: var(--tag-should-ink); }
+  .feeds { font-size: 14px; color: var(--muted); }
+  .feeds b { color: var(--ink-soft); }
+
+  .shots { list-style: none; margin: 4px 0 0; padding: 0; }
+  .shots li { border-bottom: 1px dotted var(--rule); }
+  .shots li:last-child { border-bottom: 0; }
+  .shots label { display: grid; grid-template-columns: 22px 1fr; gap: 12px; padding: 14px 0; cursor: pointer; }
+  .shots input { width: 20px; height: 20px; margin: 3px 0 0; accent-color: var(--red); }
+  .shots input:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+  .shot-title { font-weight: 700; }
+  .shot-note { display: block; color: var(--ink-soft); font-size: 15px; margin-top: 3px; }
+  .shot-spec { display: block; font: 500 12.5px/1.5 "JetBrains Mono", ui-monospace, monospace; color: var(--muted); margin-top: 6px; }
+  .shots input:checked + span .shot-title { text-decoration: line-through; text-decoration-color: var(--red); color: var(--muted); }
+
+  .script { background: var(--code-bg); border-left: 4px solid var(--yellow); padding: 16px 20px; font-size: 18px; font-style: italic; color: var(--ink); border-radius: 0 6px 6px 0; }
+
+  .tree { background: var(--mast-bg); color: #e8e0ff; border-radius: 6px; padding: 22px 24px; overflow-x: auto; font: 500 14px/1.8 "JetBrains Mono", ui-monospace, monospace; white-space: pre; }
+  .tree .f { color: var(--yellow); }
+  .tree .c { color: rgba(232,224,255,.55); }
+  .name { background: var(--code-bg); padding: 12px 16px; border-left: 3px solid var(--red); font: 500 14px/1.5 "JetBrains Mono", ui-monospace, monospace; color: var(--heading); overflow-wrap: anywhere; }
+
+  .dates { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .dates li { display: grid; grid-template-columns: 110px 1fr; gap: 16px; padding: 14px 18px; background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; }
+  @media (max-width: 480px) { .dates li { grid-template-columns: 1fr; gap: 4px; } }
+  .dates .when { font: 500 13px/1.5 "JetBrains Mono", ui-monospace, monospace; color: var(--red-text); font-variant-numeric: tabular-nums; }
+
+  footer { border-top: 4px solid var(--red); padding-block: 28px; color: var(--muted); font-size: 14px; text-align: center; }
+</style>
+
+<header class="mast">
+  <div class="wrap">
+    <div class="eyebrow">Shot list · Welcome Home video · Sept 2026</div>
+    <h1>Put faces in the <span>Welcome Home</span> video.</h1>
+    <p>The draft shows the apps, the first week, the hours and the text line. It shows no people. New members are asking one quiet question: will I fit in here? A coach's face answers that. These 13 shots take about 20 minutes between sessions, and they drop straight into the 16:9 video, the 9:16 video and all three reels.</p>
+    <div class="meta">
+      <span><b>For:</b> Owner + one coach</span>
+      <span><b>From:</b> Matt / Gymtopia</span>
+      <span><b>Due:</b> Must-haves by Sun Oct 4</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+<main>
+
+  <section>
+    <div class="label">Phone setup</div>
+    <h2>Set the phone once, then shoot everything the same way.</h2>
+    <dl class="setup">
+      <div><dt>Orientation</dt><dd>Horizontal<small>Keep the person in the middle third. We crop the vertical version from the center.</small></dd></div>
+      <div><dt>Video format</dt><dd>4K, 30 fps<small>Settings → Camera → Record Video.</small></dd></div>
+      <div><dt>Clip length</dt><dd>10–15 seconds<small>Start rolling 3 seconds before the moment and stop 3 seconds after.</small></dd></div>
+      <div><dt>Movement</dt><dd>Hold still<small>Lean on a rack or wall. The edit is slow and calm, so a shaky pan won't fit.</small></dd></div>
+      <div><dt>Exposure</dt><dd>Tap and hold on the face<small>This locks the brightness so it doesn't pulse.</small></dd></div>
+      <div><dt>Gym music</dt><dd>Off while rolling<small>Our track goes on top. Copyrighted music underneath can get the video muted.</small></dd></div>
+    </dl>
+  </section>
+
+  <section>
+    <div class="label">Ground rules</div>
+    <h2>Do this. Don't do that.</h2>
+    <div class="rules">
+      <div class="rule"><span class="mark yes">✓</span><span><b>Real members in their 40s, 50s and 60s.</b> The viewer needs to see someone like them.</span></div>
+      <div class="rule"><span class="mark no">✕</span><span><b>No screen may show member data.</b> That means no scan numbers, no other members' names in the app, and no phone numbers.</span></div>
+      <div class="rule"><span class="mark yes">✓</span><span><b>Get a signed yes before the shoot</b> from anyone whose face is on camera, and file it in folder 00.</span></div>
+      <div class="rule"><span class="mark no">✕</span><span><b>No looking at the lens.</b> Ask people to carry on with what they're doing.</span></div>
+      <div class="rule"><span class="mark yes">✓</span><span><b>Coaches say real things.</b> Use the member's name, "you made it," the actual cue for the movement.</span></div>
+      <div class="rule"><span class="mark no">✕</span><span><b>No heavy lifts, grinding reps or sweat-drenched shots.</b> This video is about day one, and day one is simple.</span></div>
+      <div class="rule"><span class="mark yes">✓</span><span><b>Shoot each moment three times.</b> We only need the one good take.</span></div>
+      <div class="rule"><span class="mark no">✕</span><span><b>No mirrors in the background.</b> Mirrors put the person holding the phone in the shot.</span></div>
+    </div>
+    <p class="quote">Don't film someone looking welcome. Film the second they get welcomed: the coach says their name at the door. That's the shot.</p>
+  </section>
+
+  <section>
+    <div class="label">The shot list</div>
+    <h2>Four categories, in order of importance.</h2>
+    <p class="soft">Every MUST shot has a slot already cut for it in the video. Tick shots off as you go; this phone remembers what you've checked.</p>
+
+    <div class="cat">
+      <div class="cat-head"><span class="num">01</span><h3>The Door</h3><span class="tag must">Must</span></div>
+      <p class="feeds"><b>Feeds:</b> 16:9 and 9:16 scene 7 ("Your job is to walk through the door"), Reel C.</p>
+      <ul class="shots">
+        <li><label><input type="checkbox" id="s-door-hand"><span><span class="shot-title">A hand pushes the front door open</span><span class="shot-note">Shoot from outside, over the member's shoulder, with the lit gym floor visible through the door. No face needed. This is the hero shot.</span><span class="shot-spec">10s · outside · member back-to-camera</span></span></label></li>
+        <li><label><input type="checkbox" id="s-door-greet"><span><span class="shot-title">The coach steps up and greets them by name</span><span class="shot-note">Shoot from inside, facing the door. The member walks in and the coach meets them with the actual words: "Linda! You made it." Keep the coach's face sharp; the member's face is optional.</span><span class="shot-spec">10–15s · inside · coach's face on camera</span></span></label></li>
+        <li><label><input type="checkbox" id="s-door-handshake"><span><span class="shot-title">Handshake or shoulder touch, tight</span><span class="shot-note">A close-up of the same moment on hands and shoulders only. It covers the cut if the wide take isn't clean.</span><span class="shot-spec">5s · tight · no faces needed</span></span></label></li>
+        <li><label><input type="checkbox" id="s-door-ext"><span><span class="shot-title">The front of the building at arrival time</span><span class="shot-note">Door and signage, shot from the parking-lot side with the lights on. Morning or dusk looks warmest.</span><span class="shot-spec">10s · exterior · no people</span></span></label></li>
+      </ul>
+    </div>
+
+    <div class="cat">
+      <div class="cat-head"><span class="num">02</span><h3>The Text Line</h3><span class="tag must">Must</span></div>
+      <p class="feeds"><b>Feeds:</b> scene 6 ("Questions? Text us. A real person answers."), Reel C.</p>
+      <p class="soft">Only shoot this if a staff member really answers the line. If the first reply is automated, skip this category and tell Matt; the on-screen line will change to "Text us anytime."</p>
+      <ul class="shots">
+        <li><label><input type="checkbox" id="s-text-desk"><span><span class="shot-title">The person who answers the line, typing a reply</span><span class="shot-note">Shoot over their shoulder at the front desk, with their face in profile and the phone screen soft in the foreground. Use whoever really answers, not whoever looks best on camera.</span><span class="shot-spec">10s · inside · staff face on camera</span></span></label></li>
+        <li><label><input type="checkbox" id="s-text-screen"><span><span class="shot-title">Screen recording of a reply arriving</span><span class="shot-note">A second staff phone plays the new member and sends: "Hi! Quick question about my first visit…" Screen-record the reply landing. Save the staff number as "Results TC" so no digits show.</span><span class="shot-spec">15s · vertical screen recording · test thread only</span></span></label></li>
+        <li><label><input type="checkbox" id="s-text-hands"><span><span class="shot-title">Thumbs typing, tight</span><span class="shot-note">A close-up of hands only, with the screen out of focus. Used as a cutaway.</span><span class="shot-spec">5s · tight · no screen detail</span></span></label></li>
+      </ul>
+    </div>
+
+    <div class="cat">
+      <div class="cat-head"><span class="num">03</span><h3>The First Week, In Person</h3><span class="tag must">Must</span></div>
+      <p class="feeds"><b>Feeds:</b> scenes 4 and 5 (EVOLT Active and the first-week path), Reel A, Reel B.</p>
+      <ul class="shots">
+        <li><label><input type="checkbox" id="s-cst"><span><span class="shot-title">Body Mapping Assessment in progress</span><span class="shot-note">The coach walks a member through a Results CST Matrix movement: the coach demonstrates and the member tries. If the Matrix is on a screen, get it in frame without readable results.</span><span class="shot-spec">15s · wide · coach + member</span></span></label></li>
+        <li><label><input type="checkbox" id="s-evolt"><span><span class="shot-title">Member stepping onto the EVOLT for their Muscle Protection Scan</span><span class="shot-note">Coach beside them. Frame from the side so the display isn't readable. We show the app store listing for the results, never real numbers.</span><span class="shot-spec">10s · side angle · display not readable</span></span></label></li>
+        <li><label><input type="checkbox" id="s-cue"><span><span class="shot-title">Coach cueing with a hand on the shoulder or hip</span><span class="shot-note">A simple movement: goblet squat, step-up, cable row. Catch the coach speaking and the member adjusting. This is the "you have a coach now" shot.</span><span class="shot-spec">10–15s · medium · both faces</span></span></label></li>
+        <li><label><input type="checkbox" id="s-shared"><span><span class="shot-title">Shared personal training, wide</span><span class="shot-note">Two or three members in their 40s to 60s, one coach moving between them. It shows people like them, getting individual attention, in the same room.</span><span class="shot-spec">15s · wide · real session</span></span></label></li>
+        <li><label><input type="checkbox" id="s-fistbump"><span><span class="shot-title">Fist bump or high five after a set</span><span class="shot-note">Don't stage it. Roll through the end of a set and wait.</span><span class="shot-spec">10s · medium · candid only</span></span></label></li>
+      </ul>
+    </div>
+
+    <div class="cat">
+      <div class="cat-head"><span class="num">04</span><h3>Coach Voice</h3><span class="tag should">Should</span></div>
+      <p class="feeds"><b>Feeds:</b> an optional voiceover under scene 7 and Reel C.</p>
+      <ul class="shots">
+        <li><label><input type="checkbox" id="s-vo"><span><span class="shot-title">A 15-second voice memo from the owner or a coach</span><span class="shot-note">Record in a closed office with the phone 6 inches from your mouth and the Voice Memos app. Say it three times, the way you'd say it to a nervous new member at the desk:</span><span class="shot-spec">15s · Voice Memos · quiet room</span></span></label></li>
+      </ul>
+      <p class="script">"You did the hard part. You signed up. From here, you have a coach. Your only job is to walk through the door. We'll handle the rest."</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="label">Where it goes</div>
+    <h2>Google Drive folders</h2>
+    <p class="soft">Make one folder called <b>Results Transformation Center Creative Assets 2026</b>, share view access with Matt, and copy this structure exactly.</p>
+<div class="tree"><span class="f">Results Transformation Center Creative Assets 2026/</span>
+├── <span class="f">00_Consent_and_Release_Forms/</span>   <span class="c"># signed yes for every face</span>
+├── <span class="f">01_The_Door/</span>
+│   ├── photos/
+│   └── video/
+├── <span class="f">02_The_Text_Line/</span>
+│   ├── photos/
+│   └── video/
+├── <span class="f">03_First_Week_In_Person/</span>
+│   ├── photos/
+│   └── video/
+└── <span class="f">04_Coach_Voice/</span>
+    └── audio/</div>
+    <p class="soft">Name every file with the date first, so everything sorts by date:</p>
+    <div class="name">YYYY-MM-DD_category_subject_##.ext → 2026-10-01_door_coach_greet_02.mov</div>
+  </section>
+
+  <section>
+    <div class="label">Deadlines</div>
+    <h2>What we need, and when.</h2>
+    <ul class="dates">
+      <li><span class="when">Before shoot</span><span>Collect consent forms from the members you plan to film, and set up the Drive folder.</span></li>
+      <li><span class="when">Sun Oct 4</span><span>Categories 01–03 uploaded. The 16:9 final cut locks when these land, then the 9:16 version, then the three reels.</span></li>
+      <li><span class="when">Sun Oct 11</span><span>Category 04 voice memo, if we're using a voiceover.</span></li>
+      <li><span class="when">Every 6 weeks</span><span>Re-shoot the door greeting with a different coach and member, so the reels don't wear out on social.</span></li>
+    </ul>
+  </section>
+
+</main>
+</div>
+
+<footer>
+  <div class="wrap">Results Transformation Center · Sacramento · Where Muscle Matters Most<br>Questions about a shot? Text Matt before you guess.</div>
+</footer>
+
+<script>
+  (function () {
+    var KEY = "wh-shotlist-v1";
+    var saved = {};
+    try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
+    document.querySelectorAll('.shots input[type="checkbox"]').forEach(function (box) {
+      if (saved[box.id]) box.checked = true;
+      box.addEventListener("change", function () {
+        saved[box.id] = box.checked;
+        try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+      });
+    });
+  })();
+</script>
